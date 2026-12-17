@@ -1,16 +1,18 @@
 services:
   - type: web
-    runtime: static
-    name: propertysphere-frontend
-    buildCommand: echo "Publishing the static PropertySphere demo"
-    staticPublishPath: public
-    headers:
-      - path: /*
-        name: X-Content-Type-Options
-        value: nosniff
-      - path: /*
-        name: Referrer-Policy
-        value: strict-origin-when-cross-origin
-      - path: /*
-        name: X-Frame-Options
-        value: DENY
+    name: propertysphere-demo
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: AI_GATEWAY_URL
+        sync: false
+      - key: AI_APP_KEY
+        sync: false
+      - key: AI_MODEL
+        value: openai/gpt-4o-mini
