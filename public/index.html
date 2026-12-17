@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142b25">
+  <meta name="description" content="PropertySphere — property listings, rental lifecycle and facility management demo.">
+  <title>PropertySphere — Property workspace</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="PropertySphere home">
+        <span class="brand-mark">P</span>
+        <span><strong>PropertySphere</strong><small>PROPERTY WORKSPACE</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#overview"><span class="nav-icon">⌂</span> Overview</a>
+        <a class="nav-link" href="#properties"><span class="nav-icon">▦</span> Properties <span class="nav-count" id="navPropertyCount">0</span></a>
+        <a class="nav-link" href="#inquiries"><span class="nav-icon">✉</span> Inquiries</a>
+        <a class="nav-link" href="#rental-flow"><span class="nav-icon">⌁</span> Rental lifecycle</a>
+        <a class="nav-link" href="#data-tools"><span class="nav-icon">⇅</span> Spreadsheet data</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="demo-note"><span class="demo-dot"></span><div><strong>Demo workspace</strong><small>Sample data only</small></div></div>
+        <div class="sidebar-foot">PropertySphere · Project 13</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">P</span><strong>PropertySphere</strong></div>
+        <div class="breadcrumb">Workspace <span>/</span> Overview</div>
+        <div class="topbar-right"><span class="live-indicator"><i></i> Local demo</span><div class="avatar">SK</div></div>
+      </header>
+
+      <section class="page-wrap" id="overview">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow">PROPERTY OPERATIONS</p>
+            <h1>Your property workspace</h1>
+            <p class="subheading">Track listings, rental activity and property operations in one place.</p>
+          </div>
+          <div class="welcome-actions">
+            <button class="button button-quiet" id="exportTop" type="button">↓ Export spreadsheet</button>
+            <button class="button button-primary" id="addTop" type="button"><span>＋</span> Add property</button>
+          </div>
+        </div>
+
+        <div class="demo-banner">
+          <span class="banner-symbol">✳</span>
+          <div><strong>Interactive demonstration</strong><span>Changes are saved in this browser. Import or export CSV files that open in Microsoft Excel.</span></div>
+          <button class="banner-close" id="dismissBanner" aria-label="Dismiss notice" type="button">×</button>
+        </div>
+
+        <div class="section-heading"><div><h2>Portfolio snapshot</h2><p>Live counts from the records currently loaded in this browser.</p></div><span class="date-pill" id="todayLabel"></span></div>
+        <div class="metric-grid">
+          <article class="metric-card"><div class="metric-top"><span>Total properties</span><span class="metric-icon icon-sage">▦</span></div><strong id="totalCount">0</strong><small>In this workspace</small></article>
+          <article class="metric-card"><div class="metric-top"><span>Available listings</span><span class="metric-icon icon-blue">⌂</span></div><strong id="availableCount">0</strong><small>Ready for inquiries</small></article>
+          <article class="metric-card"><div class="metric-top"><span>Rented / occupied</span><span class="metric-icon icon-purple">✓</span></div><strong id="rentedCount">0</strong><small>Marked as rented</small></article>
+          <article class="metric-card"><div class="metric-top"><span>Monthly asking rent</span><span class="metric-icon icon-gold">₹</span></div><strong id="rentTotal">₹0</strong><small>Available listings only</small></article>
+        </div>
+
+        <section class="content-section" id="properties">
+          <div class="section-heading properties-heading">
+            <div><h2>Property listings</h2><p>Browse and manage your current inventory.</p></div>
+            <div class="table-actions">
+              <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search property or location" aria-label="Search properties"></label>
+              <select id="statusFilter" class="filter-select" aria-label="Filter by status"><option value="all">All statuses</option><option value="Available">Available</option><option value="Rented">Rented</option><option value="Maintenance">Maintenance</option></select>
+            </div>
+          </div>
+          <div class="table-card">
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>PROPERTY</th><th>LOCATION</th><th>TYPE</th><th>AREA</th><th>MONTHLY RENT</th><th>STATUS</th><th></th></tr></thead>
+                <tbody id="propertyRows"><tr><td colspan="7" class="empty-cell">Loading property records…</td></tr></tbody>
+              </table>
+            </div>
+            <div class="table-footer"><span id="resultCount">0 properties</span><span>Demo data · Not real listings</span></div>
+          </div>
+        </section>
+
+        <div class="lower-grid">
+          <section class="panel" id="inquiries">
+            <div class="panel-heading"><div><h2>Recent inquiries</h2><p>Example prospective tenant activity</p></div><span class="panel-link">DEMO</span></div>
+            <div class="inquiry-list">
+              <div class="inquiry-item"><span class="person-avatar person-one">AM</span><div class="inquiry-main"><strong>Ananya Mehta</strong><span>2 BHK · Kolar Road</span></div><span class="inquiry-time">Today</span></div>
+              <div class="inquiry-item"><span class="person-avatar person-two">RK</span><div class="inquiry-main"><strong>Rahul Kapoor</strong><span>Office · MP Nagar</span></div><span class="inquiry-time">Yesterday</span></div>
+              <div class="inquiry-item"><span class="person-avatar person-three">SP</span><div class="inquiry-main"><strong>Sana Patel</strong><span>3 BHK · Arera Colony</span></div><span class="inquiry-time">2 days ago</span></div>
+            </div>
+          </section>
+          <section class="panel" id="rental-flow">
+            <div class="panel-heading"><div><h2>Rental lifecycle</h2><p>Typical workflow represented in this demo</p></div></div>
+            <div class="lifecycle">
+              <div class="lifecycle-step"><span class="step-number">01</span><div><strong>Publish listing</strong><small>Make a unit available to prospective tenants.</small></div><span class="step-check">✓</span></div>
+              <div class="lifecycle-step"><span class="step-number">02</span><div><strong>Receive inquiry</strong><small>Record interest and schedule a site visit.</small></div><span class="step-check">✓</span></div>
+              <div class="lifecycle-step"><span class="step-number">03</span><div><strong>Application & lease</strong><small>Review an application and prepare the lease.</small></div><span class="step-pending">○</span></div>
+              <div class="lifecycle-step"><span class="step-number">04</span><div><strong>Rent & maintenance</strong><small>Track occupancy, rent and service requests.</small></div><span class="step-pending">○</span></div>
+            </div>
+          </section>
+        </div>
+
+        <section class="data-tools-panel" id="data-tools">
+          <div class="data-tool-copy"><span class="tool-icon">⇅</span><div><h2>Work with Excel / CSV</h2><p>Download the current records, edit them in Excel, then import the CSV back into this browser.</p></div></div>
+          <div class="data-tool-actions">
+            <label class="button button-quiet file-button">↑ Import CSV<input id="importFile" type="file" accept=".csv,text/csv" hidden></label>
+            <button class="button button-primary" id="exportBottom" type="button">↓ Export CSV</button>
+            <button class="text-button" id="resetData" type="button">Reset sample data</button>
+          </div>
+        </section>
+        <footer class="page-footer"><span>PropertySphere · Project 13</span><span>Prototype mode · No database connected</span></footer>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="listingDialog" class="listing-dialog">
+    <form id="listingForm" method="dialog">
+      <div class="dialog-heading"><div><p class="eyebrow">PORTFOLIO</p><h2>Add a property</h2><p>Enter a sample listing to see it appear in your workspace.</p></div><button class="dialog-close" type="button" id="closeDialog" aria-label="Close">×</button></div>
+      <div class="form-grid">
+        <label class="form-field full">Property name<input name="title" required maxlength="90" placeholder="e.g. Lakeview Residency"></label>
+        <label class="form-field full">Location<input name="location" required maxlength="100" placeholder="Area, city"></label>
+        <label class="form-field">Property type<select name="type"><option>Apartment</option><option>Independent house</option><option>Villa</option><option>Office</option><option>Shop</option></select></label>
+        <label class="form-field">Status<select name="status"><option>Available</option><option>Rented</option><option>Maintenance</option></select></label>
+        <label class="form-field">Bedrooms<input name="beds" type="number" min="0" max="20" value="2" required></label>
+        <label class="form-field">Bathrooms<input name="baths" type="number" min="0" max="20" value="2" required></label>
+        <label class="form-field">Area (sq ft)<input name="area_sqft" type="number" min="1" required placeholder="1200"></label>
+        <label class="form-field">Monthly rent (₹)<input name="rent" type="number" min="0" required placeholder="18000"></label>
+      </div>
+      <div class="dialog-actions"><button class="button button-quiet" type="button" id="cancelDialog">Cancel</button><button class="button button-primary" type="submit">Save property</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
