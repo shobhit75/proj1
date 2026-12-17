@@ -1,0 +1,7 @@
+id,title,location,type,beds,baths,area_sqft,rent,status
+PS-1001,Greenview Residency,Arera Colony,Apartment,3,2,1650,25000,Available
+PS-1002,Maple Heights,Kolar Road,Apartment,2,2,1100,14500,Available
+PS-1003,Central Business Suite,MP Nagar,Office,0,1,950,48000,Available
+PS-1004,Riverstone Homes,Hoshangabad Road,Apartment,3,3,1800,28500,Rented
+PS-1005,Parkside Apartment,Bawadia Kalan,Apartment,2,2,1200,17000,Maintenance
+PS-1006,Shahpura Villa,Shahpura,Independent house,4,3,2200,35000,Available
