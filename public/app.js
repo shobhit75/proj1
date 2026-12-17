@@ -43,6 +43,10 @@ function render(){
   if(!["dashboard","discover","properties","crm","applications","leases","maintenance","documents","payments","analytics","assistant"].includes(activeRoute))activeRoute="dashboard";
   document.querySelectorAll("[data-route]").forEach(el=>el.classList.toggle("active",el.dataset.route===activeRoute));
   const role=document.getElementById("roleSelect").value;
+  const roleRoutes={owner:["dashboard","discover","properties","crm","applications","leases","maintenance","documents","payments","analytics","assistant"],broker:["dashboard","discover","crm","applications","assistant"],tenant:["dashboard","discover","leases","maintenance","documents","payments","assistant"],facility_manager:["dashboard","properties","maintenance","documents","analytics","assistant"],admin:["dashboard","discover","properties","crm","applications","leases","maintenance","documents","payments","analytics","assistant"]};
+  const allowed=roleRoutes[role]||roleRoutes.owner;
+  document.querySelectorAll("[data-route]").forEach(el=>{el.hidden=!allowed.includes(el.dataset.route);});
+  if(!allowed.includes(activeRoute))activeRoute="dashboard";
   document.getElementById("roleAvatar").textContent=roleInitials[role]||"OW";
   document.getElementById("propertyNavCount").textContent=state.properties.length;
   const names={dashboard:"Overview",discover:"Discover properties",properties:"My properties",crm:"Broker CRM",applications:"Applications",leases:"Leases & rent",maintenance:"Maintenance",documents:"Documents",payments:"Payments",analytics:"Analytics",assistant:"AI Property Copilot"};
@@ -184,7 +188,7 @@ async function askCopilot(prompt){
   let answer="";
   if(aiGatewayReady){
     try{
-      const response=await fetch("/api/ai/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:[{role:"system",content:context},...aiHistory.slice(-12)]})});
+      const response=await fetch("/api/ai/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({context:{properties:state.properties,inquiries:state.inquiries,applications:state.applications,leases:state.leases,rent:state.rent,maintenance:state.maintenance},messages:aiHistory.slice(-12)})});
       if(!response.ok)throw new Error("AI gateway returned HTTP "+response.status);
       const data=await response.json();answer=data.choices?.[0]?.message?.content||"The AI gateway returned an empty answer.";
     }catch(error){answer=localAssistantReply(question)+"\n\nGateway unavailable: "+error.message+". Showing local demo insights instead.";}
