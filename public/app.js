@@ -147,7 +147,7 @@ function assistantPage(){
 }
 function refreshAIStatus(){
   const el=document.getElementById("aiMode");if(!el)return;
-  fetch("/api/ai/status").then(r=>r.ok?r.json():Promise.reject()).then(data=>{aiGatewayReady=Boolean(data.configured);const now=document.getElementById("aiMode");if(now)now.textContent=aiGatewayReady?"Gateway connected":"Local demo mode";})
+  fetch("/api/ai/status").then(r=>r.ok?r.json():Promise.reject()).then(data=>{aiGatewayReady=Boolean(data.configured);const now=document.getElementById("aiMode");if(now)now.textContent=aiGatewayReady?"Gateway configured":"Local demo mode";})
     .catch(()=>{aiGatewayReady=false;const now=document.getElementById("aiMode");if(now)now.textContent="Local demo mode";});
 }
 function localAssistantReply(prompt){
@@ -191,7 +191,7 @@ async function askCopilot(prompt){
       const response=await fetch("/api/ai/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({context:{properties:state.properties,inquiries:state.inquiries,applications:state.applications,leases:state.leases,rent:state.rent,maintenance:state.maintenance},messages:aiHistory.slice(-12)})});
       if(!response.ok)throw new Error("AI gateway returned HTTP "+response.status);
       const data=await response.json();answer=data.choices?.[0]?.message?.content||"The AI gateway returned an empty answer.";
-    }catch(error){answer=localAssistantReply(question)+"\n\nGateway unavailable: "+error.message+". Showing local demo insights instead.";}
+    }catch(error){aiGatewayReady=false;const mode=document.getElementById("aiMode");if(mode)mode.textContent="Local demo mode";answer=localAssistantReply(question)+"\n\nGateway unavailable: "+error.message+". Showing local demo insights instead.";}
   }else answer=localAssistantReply(question);
   aiHistory.push({role:"assistant",content:answer});addChatMessage("assistant",answer);
   if(send){send.disabled=false;send.textContent="Send ↗";}
